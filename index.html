@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>مقالة احترافية</title>
+
+<style>
+:root {
+  --main: #2a5298;
+  --bg: #f4f6f8;
+  --text: #333;
+  --card: #fff;
+}
+
+.dark {
+  --bg: #121212;
+  --text: #eee;
+  --card: #1e1e1e;
+}
+
+body {
+  margin: 0;
+  font-family: Tahoma;
+  background: var(--bg);
+  color: var(--text);
+  direction: rtl;
+  transition: 0.3s;
+}
+
+nav {
+  background: var(--main);
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+}
+
+nav button {
+  background: white;
+  color: var(--main);
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+header {
+  text-align: center;
+  padding: 40px;
+  background: linear-gradient(to left, #1e3c72, #2a5298);
+  color: white;
+}
+
+.container {
+  width: 85%;
+  margin: auto;
+  background: var(--card);
+  padding: 25px;
+  margin-top: 20px;
+  border-radius: 10px;
+  animation: fade 1s;
+}
+
+@keyframes fade {
+  from {opacity:0; transform: translateY(20px);}
+  to {opacity:1;}
+}
+
+h2 {
+  border-right: 5px solid var(--main);
+  padding-right: 10px;
+}
+
+img {
+  width: 100%;
+  border-radius: 10px;
+  margin: 20px 0;
+}
+
+button.main {
+  background: var(--main);
+  color: white;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.comment-box {
+  margin-top: 30px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+}
+
+.comment {
+  background: #eaeaea;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 6px;
+}
+
+.dark .comment {
+  background: #333;
+}
+
+footer {
+  text-align: center;
+  background: #222;
+  color: white;
+  padding: 15px;
+  margin-top: 40px;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <h3>🚀 Tech Article</h3>
+  <button onclick="toggleDark()">🌙 Dark Mode</button>
+</nav>
+
+<header>
+  <h1>مستقبل البرمجة</h1>
+  <p>مقالة تفاعلية احترافية</p>
+</header>
+
+<div class="container">
+  <h2>📌 مقدمة</h2>
+  <p>
+    البرمجة بقت لغة العصر، وكل يوم أهم من اللي قبله.
+    اللي يتعلمها دلوقتي، بيضمن مكانه في المستقبل.
+  </p>
+
+  <img src="https://images.unsplash.com/photo-1518770660439-4636190af475">
+
+  <h2>💡 ليه تتعلم برمجة؟</h2>
+  <ul>
+    <li>دخل عالي</li>
+    <li>شغل ريموت</li>
+    <li>تفكير ذكي</li>
+  </ul>
+
+  <button class="main" onclick="readMore()">📖 قراءة المزيد</button>
+
+  <p id="more" style="display:none;">
+    البرمجة مش مجرد كود، دي طريقة حياة وتفكير.
+    كل مشكلة ليها حل.
+  </p>
+
+  <div class="comment-box">
+    <h2>💬 التعليقات</h2>
+    <input id="name" placeholder="اسمك">
+    <textarea id="comment" placeholder="اكتب تعليقك"></textarea>
+    <button class="main" onclick="addComment()">إرسال</button>
+
+    <div id="comments"></div>
+  </div>
+</div>
+
+<footer>
+  © 2025 | Lulu 💙
+</footer>
+
+<script>
+function toggleDark(){
+  document.body.classList.toggle("dark");
+}
+
+function readMore(){
+  document.getElementById("more").style.display = "block";
+}
+
+function addComment(){
+  let name = document.getElementById("name").value;
+  let text = document.getElementById("comment").value;
+
+  if(name && text){
+    let div = document.createElement("div");
+    div.className = "comment";
+    div.innerHTML = "<b>"+name+"</b><br>"+text;
+    document.getElementById("comments").appendChild(div);
+
+    document.getElementById("name").value="";
+    document.getElementById("comment").value="";
+  }
+}
+</script>
+
+</body>
+</html>
